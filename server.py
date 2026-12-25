@@ -38,17 +38,17 @@ from cryptography.fernet import Fernet, InvalidToken
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-ROOMS_FILE = BASE_DIR / "rooms.json"
-
-
 def _watermusic_env(name: str, default: str = "") -> str:
     # Keep existing deployments working while their environment is migrated.
     return os.environ.get(f"WATERMUSIC_{name}", os.environ.get(f"WATERWEB_{name}", default))
 
 
-HOST = _watermusic_env("HOST", "127.0.0.1")
-PORT = int(_watermusic_env("PORT", "8080"))
-PUBLIC_URL = _watermusic_env("PUBLIC_URL", f"http://localhost:{PORT}").rstrip("/")
+ROOMS_FILE = Path(_watermusic_env("ROOMS_FILE", str(BASE_DIR / "rooms.json")))
+
+# Render exposes RENDER and RENDER_EXTERNAL_URL and requires binding to 0.0.0.0.
+HOST = _watermusic_env("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1")
+PORT = int(_watermusic_env("PORT", os.environ.get("PORT", "8080")))
+PUBLIC_URL = _watermusic_env("PUBLIC_URL", os.environ.get("RENDER_EXTERNAL_URL", f"http://localhost:{PORT}")).rstrip("/")
 _public_url = urllib.parse.urlsplit(PUBLIC_URL)
 PUBLIC_ORIGIN = f"{_public_url.scheme}://{_public_url.netloc}"
 BASE_PATH = _watermusic_env("BASE").rstrip("/")

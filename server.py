@@ -38,17 +38,17 @@ from cryptography.fernet import Fernet, InvalidToken
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-ROOMS_FILE = BASE_DIR / "rooms.json"
-
-
 def _watermusic_env(name: str, default: str = "") -> str:
     # Keep existing deployments working while their environment is migrated.
     return os.environ.get(f"WATERMUSIC_{name}", os.environ.get(f"WATERWEB_{name}", default))
 
 
-HOST = _watermusic_env("HOST", "127.0.0.1")
-PORT = int(_watermusic_env("PORT", "8080"))
-PUBLIC_URL = _watermusic_env("PUBLIC_URL", f"http://localhost:{PORT}").rstrip("/")
+ROOMS_FILE = Path(_watermusic_env("ROOMS_FILE", str(BASE_DIR / "rooms.json")))
+
+# Render exposes RENDER and RENDER_EXTERNAL_URL and requires binding to 0.0.0.0.
+HOST = _watermusic_env("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1")
+PORT = int(_watermusic_env("PORT", os.environ.get("PORT", "8080")))
+PUBLIC_URL = _watermusic_env("PUBLIC_URL", os.environ.get("RENDER_EXTERNAL_URL", f"http://localhost:{PORT}")).rstrip("/")
 _public_url = urllib.parse.urlsplit(PUBLIC_URL)
 PUBLIC_ORIGIN = f"{_public_url.scheme}://{_public_url.netloc}"
 BASE_PATH = _watermusic_env("BASE").rstrip("/")
@@ -939,10 +939,12 @@ def cleanup_worker():
 # --------------------------------------------------------------------------- #
 
 STATIC = {
-    "/": "index.html",
-    "/index.html": "index.html",
+    "/": "app.html",
+    "/index.html": "app.html",
+    "/app.css": "app.css",
+    "/app-ui.js": "app-ui.js",
+    "/app.css": "app.css",
     "/style.css": "style.css",
-    "/landing.js": "landing.js",
     "/i18n.js": "i18n.js",
     "/guest.js": "guest.js",
     "/host.js": "host.js",
@@ -1126,7 +1128,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/wm/search":
                 room = get_or_die(query.get("room", ""))
                 with room["cond"]:
-                    self._room_participant(room, {})
+                    # A valid host session may search from the main screen; guests
+                    # still need their normal joined session cookie.
+                    if not self._is_host(room):
+                        self._room_participant(room, {})
                 if not SEARCH_WORK.acquire(blocking=False):
                     return self._json(503, {"error": "ลองอีกครั้งในอีกสักครู่"})
                 try:
@@ -1192,10 +1197,14 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(400, {"error": "ไม่รู้จักคำสั่งนี้"})
                 return self._sse(room, role, session_key)
 
+            # Main entry opens the current single-page party host experience.
+            # Guest devices still join through the room QR/link at /r/<room>.
+            if path == "/":
+                return self._static("app.html")
             if path.startswith("/r/"):
                 return self._static("guest.html")
             if path.startswith("/host/"):
-                return self._static("host.html")
+                return self._static("app.html")
             if path.startswith("/guide/"):
                 name = path[len("/guide/") :]
                 if re.fullmatch(r"[A-Za-z0-9._-]+", name or ""):

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: watermusic-party
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /wm/health
+    disk:
+      name: watermusic-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: WATERMUSIC_HOST
+        value: 0.0.0.0
+      - key: WATERMUSIC_PORT
+        value: 10000
+      - key: WATERMUSIC_ROOMS_FILE
+        value: /var/data/rooms.json
+      - key: XDG_STATE_HOME
+        value: /var/data/state

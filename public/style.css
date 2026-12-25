@@ -738,3 +738,69 @@ header.top .brand { flex: none; }
 /* ปุ่มชื่อห้อง: สถานะ "ชื่อโชว์ครบ" = ไม่ใช่ปุ่ม ไม่ต้องมี v/^ */
 #roomSw .langbtn.plain { pointer-events: none; cursor: default; padding-right: 14px; }
 #roomSw .langbtn.plain .chev { display: none; }
+
+
+/* ---------- Party Edition: neon night palette ---------- */
+:root {
+  --bg: #080817;
+  --panel: #121329;
+  --panel-2: #1b1d3d;
+  --line: #393b70;
+  --text: #f5f5ff;
+  --muted: #b4b5d5;
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --on-accent: #0b0b1b;
+  --button-secondary: #202044;
+  --button-secondary-hover: #2b2b59;
+  --ok: #4ade80;
+  --danger: #fb7185;
+}
+body {
+  background:
+    radial-gradient(900px 520px at 8% -12%, rgba(167, 139, 250, .20), transparent 62%),
+    radial-gradient(850px 520px at 100% 5%, rgba(34, 211, 238, .16), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(236, 72, 153, .10), transparent 65%),
+    var(--bg);
+}
+.brand b {
+  background: linear-gradient(100deg, #67e8f9 0%, #a78bfa 48%, #f0abfc 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.btn:not(.ghost):not(.danger) {
+  background: linear-gradient(105deg, #67e8f9, #a78bfa 70%, #c4b5fd);
+  box-shadow: 0 0 22px rgba(167, 139, 250, .18);
+}
+.btn.ghost { border-color: rgba(167, 139, 250, .42); }
+.song.mine { background: rgba(167, 139, 250, .12); outline-color: rgba(34, 211, 238, .32); }
+#stage, .stage {
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, .12), 0 18px 65px rgba(0, 0, 0, .34);
+}
+:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand b { text-shadow: 0 0 22px rgba(103, 232, 249, .16); }
+}
+
+
+/* Unified Party V2 — QR, add-song and queue in one host dashboard */
+.host-add { flex: 0 0 auto; min-width: 0; }
+.host-add h2.sec { margin: 0 0 10px; }
+#hostAddForm { display: flex; gap: 8px; align-items: stretch; }
+#hostAddForm input {
+  flex: 1 1 auto; min-width: 0; width: 100%;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 14px;
+}
+#hostAddForm input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.host-add-hint { margin: 8px 2px 0; font-size: 12px; }
+#hostResults { display: grid; gap: 6px; margin-top: 8px; max-height: 26vh; overflow-y: auto; }
+.host-result { width: 100%; color: var(--text); text-align: left; cursor: pointer; }
+.host-result .meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.host-result .title, .host-result .sub { display: block; }
+.host-result .add { white-space: nowrap; color: var(--accent-2); font-weight: 700; }
+@media (max-width: 640px) {
+  #hostAddForm { flex-wrap: wrap; }
+  #hostAddForm input { flex-basis: 100%; min-height: 44px; }
+  #hostAddForm .btn { flex: 1; min-height: 42px; }
+  #hostResults { max-height: 34vh; }
+}

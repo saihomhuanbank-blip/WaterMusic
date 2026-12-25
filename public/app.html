@@ -1,108 +1,38 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d19"><title>WaterMusic — Party Control</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/app.css"></head><body>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b20"><meta name="description" content="WaterMusic — One page, one party"><title>WaterMusic — One Party</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/app.css"></head><body>
 <svg class="icon-definitions" width="0" height="0" aria-hidden="true"><defs>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
-  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></symbol>
-  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.9-6.4"/><path d="M3 4.5V10h5.5"/></symbol>
-  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></symbol>
-  <symbol id="i-vol-down" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 12h5"/></symbol>
-  <symbol id="i-vol-up" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 12h5"/><path d="M18 9.5v5"/></symbol>
-  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9.5v-5h5"/><path d="M20 14.5v5h-5"/><path d="M20 9.5v-5h-5"/><path d="M4 14.5v5h5"/></symbol>
-  <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M4 21h16"/><circle cx="14.5" cy="12.5" r="1.1"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.5h8"/><path d="M8 14.5h8"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-limit" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h10m4 0h2"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
-  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v8"/><path d="M7 6.5a7 7 0 1 0 10 0"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 21h6"/><path d="M12 17v4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></symbol><symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.9-6.4"/><path d="M3 4.5V10h5.5"/></symbol><symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-vol-down" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 12h5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9.5v-5h5M20 14.5v5h-5M20 9.5v-5h-5M4 14.5v5h5"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><circle cx="14.5" cy="12.5" r="1.1"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.5 10v9h11v-9M10 19v-5h4v5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-limit" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h10m4 0h2"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v8M7 6.5a7 7 0 1 0 10 0"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8v6m3-3h-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
 </defs></svg>
-<header class="appbar"><a class="wordmark" href="/" aria-label="WaterMusic">Water<span>Music</span></a><div class="appbar-center"><span class="live-dot"></span><span>PARTY CONTROL</span></div><div class="appbar-right"><span class="status-pill">LIVE ROOM</span></div></header>
-<div id="startOv" class="menu-motion">
-  <form class="gate" id="gateForm" autocomplete="off">
-    <h1 class="brand">Water<b>Music</b></h1>
-    <p>อุปกรณ์นี้จะเป็น "จอใหญ่" ทุกคนจะเพิ่มเพลงมาขึ้นที่นี่</p>
-    <input id="pwKey" placeholder="ชื่อห้อง" autocapitalize="off" autocorrect="off">
-    <input id="pw" type="password" placeholder="รหัสห้อง (ถ้าเป็นห้องใหม่ ตั้งเองได้เลย)">
-    <button class="btn" id="startBtn"><svg class="ic"><use href="#i-door"></use></svg><span id="startLabel">เปิดห้อง</span></button>
-    <button class="btn danger hidden" id="takeBtn">ยึดจอใหญ่ของห้องนี้แทน</button>
-    <div class="err" id="gateErr"></div>
-    <a class="btn small ghost ghostlink" href="/"><svg class="ic"><use href="#i-home"></use></svg>กลับหน้าแรก</a>
-    <div class="muted gate-link"><span>ลิงก์สำหรับผู้ฟัง:</span> <span id="gateUrl">…</span></div>
-  </form>
-</div>
-
-
-<main class="stage-wrap" id="stageWrap">
-  <div class="stage-col">
-    <div class="stage" id="stage">
-      <div id="player"></div>
-      <div id="idle">
-        <div class="brand">Water<b>Music</b></div>
-        <img class="qr idleqr" id="qrBig" alt="QR สำหรับสแกนเพิ่มเพลง" hidden>
-        <div class="joinurl">ชื่อห้อง: <span id="keyBig"></span></div><div class="muted" id="urlBig"></div>
-        <div class="join-pin" id="pinBig" hidden><span>รหัสเข้าห้อง</span> <strong></strong></div>
-      </div>
-      <div id="banner" class="hidden">
-        <div class="t" id="bT"></div>
-        <div class="b" id="bB"></div>
-      </div>
-    </div>
-
-    <div class="controls">
-      <div class="nowtitle" id="nowTitle">ยังไม่มีเพลง</div>
-      <button class="btn small ghost" id="cPlay"><svg class="ic solid"><use href="#i-pause"></use></svg><span id="cPlayLabel">หยุด</span></button>
-      <button class="btn small ghost" id="cSkip"><svg class="ic solid"><use href="#i-skip"></use></svg>ข้าม</button>
-      <button class="btn small ghost" id="cRestart"><svg class="ic"><use href="#i-restart"></use></svg>เริ่มใหม่</button>
-      <button class="btn small ghost" id="cVolDown"><svg class="ic"><use href="#i-vol-down"></use></svg>ลดเสียง</button>
-      <button class="btn small ghost" id="cVolUp"><svg class="ic"><use href="#i-vol-up"></use></svg>เพิ่มเสียง</button>
-      <button class="btn small ghost" id="cFull"><svg class="ic"><use href="#i-expand"></use></svg><span id="cFullLabel">เต็มจอ</span></button>
-      <button class="btn small ghost" id="cAccept"><svg class="ic"><use href="#i-lock"></use></svg><span id="cAcceptLabel">หยุดรับเพลง</span></button>
-      <button class="btn small ghost" id="cSongLimit" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-limit"></use></svg>จำกัดเพลงต่อคน</button>
-      <button class="btn small danger" id="cClear"><svg class="ic"><use href="#i-trash"></use></svg>ล้างคิว</button>
-      <button class="btn small danger" id="cClose"><svg class="ic"><use href="#i-power"></use></svg>ปิดห้อง</button>
-      <div class="bar"><i id="prog"></i></div>
-      <div class="times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
-    </div>
-  </div>
-
-  <aside class="side-col" id="sideCol">
-    <div class="panel join-card">
-      <img class="qr joinqr" id="qrSmall" alt="QR สำหรับสแกนเพิ่มเพลง" hidden>
-      <div class="info">
-        <h3>สแกนเพื่อเพิ่มเพลง</h3>
-        <div class="key" id="keySmall"></div>
-        <div class="join-pin" id="pinSmall" hidden><span>รหัสเข้าห้อง</span> <strong></strong></div>
-        <div class="muted" id="urlSmall"></div>
-        <div class="muted" id="guestCount">ออนไลน์</div>
-      </div>
-    </div>
-
-    <section class="panel host-add" aria-labelledby="hostAddTitle">
-      <h2 class="sec" id="hostAddTitle">เพิ่มเพลงจากจอหลัก</h2>
-      <form id="hostAddForm" autocomplete="off">
-        <input id="hostQ" maxlength="500" placeholder="วางลิงก์ YouTube หรือพิมพ์ชื่อเพลง" aria-label="ลิงก์หรือชื่อเพลง">
-        <button class="btn small" id="hostShootBtn" type="submit">เพิ่มเพลง</button>
-      </form>
-      <p class="muted host-add-hint" id="hostAddHint">ทุกคนสามารถสแกน QR เพื่อเพิ่มเพลงจากมือถือได้เช่นกัน</p>
-      <div id="hostResults" aria-live="polite"></div>
-    </section>
-
-    <div class="panel queue-panel">
-      <h2 class="sec"><span id="queueTitle">คิวถัดไป</span><span id="qcount"></span></h2>
-      <div id="queue" role="region" aria-labelledby="queueTitle" tabindex="0"></div>
-    </div>
-  </aside>
+<header class="topbar">
+<a class="brandmark" href="/" aria-label="WaterMusic"><span class="brand-icon">♫</span><span class="brand-name">Water<span>Music</span><small>ONE PAGE · ONE PARTY</small></span></a>
+<div class="room-chip"><span class="room-label">ห้องปาร์ตี้</span><i class="online-dot"></i><strong id="keyTop">MY PARTY</strong><span class="top-copy">⌗</span></div>
+<div class="people-chip"><svg class="ic"><use href="#i-users"/></svg><span id="guestCount">0 ออนไลน์</span></div>
+<div class="top-actions"><button class="icon-btn" type="button" aria-label="เต็มจอ" id="topFull"><svg class="ic"><use href="#i-expand"/></svg></button><button class="icon-btn" type="button" aria-label="ตั้งค่า" id="topSettings"><svg class="ic"><use href="#i-limit"/></svg></button></div>
+</header>
+<main class="dashboard">
+<aside class="left-rail">
+<section class="panel invite-panel"><div class="panel-heading"><span class="heading-icon">✦</span><div><h2>เข้าร่วมปาร์ตี้</h2><p>สแกน QR หรือแชร์ลิงก์ให้เพื่อน</p></div></div>
+<div class="qr-frame"><img class="qr" id="qrSmall" alt="QR สำหรับเข้าร่วมปาร์ตี้" hidden><div class="qr-placeholder" id="qrPlaceholder">QR CODE</div></div>
+<div class="invite-url"><span id="urlSmall">ลิงก์เข้าร่วมห้องจะแสดงที่นี่</span><button class="copy-link" type="button" id="copyInvite" aria-label="คัดลอกลิงก์">▢</button></div>
+<div class="room-key"><span>ชื่อห้อง</span><strong id="keySmall">—</strong></div>
+<div class="pin-line join-pin" id="pinSmall" hidden><span>รหัสเข้าห้อง</span> <strong></strong></div>
+<div class="invite-actions"><button class="btn primary" type="button" id="copyInviteBtn">▣ คัดลอกลิงก์</button><button class="btn secondary" type="button" id="shareInvite">↗ แชร์</button></div>
+<div class="muted" id="guestCountLabel">ชวนเพื่อนมาร่วมฟังเพลงด้วยกัน</div></section>
+<section class="panel room-panel"><div class="section-title"><span>⚙</span><h2>จัดการห้อง</h2></div><div class="room-controls"><button class="btn secondary" id="cAccept" type="button"><svg class="ic"><use href="#i-lock"/></svg><span id="cAcceptLabel">หยุดรับเพลง</span></button><button class="btn secondary" id="cSongLimit" type="button"><svg class="ic"><use href="#i-limit"/></svg>จำกัดเพลง</button><button class="btn secondary" id="cClear" type="button"><svg class="ic"><use href="#i-trash"/></svg>ล้างคิว</button><button class="btn danger" id="cClose" type="button"><svg class="ic"><use href="#i-power"/></svg>ปิดห้อง</button></div><div class="muted">การควบคุมห้องสำหรับ Host</div></section>
+</aside>
+<section class="main-column">
+<section class="panel player-panel"><div class="player-art"><div id="stage" class="stage"><div id="player"></div><div id="idle"><div class="idle-brand">Water<span>Music</span></div><div class="idle-note">YOUR PARTY · YOUR PLAYLIST</div><img class="qr idleqr" id="qrBig" alt="QR สำหรับสแกนเพิ่มเพลง" hidden><div class="joinurl">ชื่อห้อง: <span id="keyBig"></span></div><div class="muted" id="urlBig"></div><div class="join-pin" id="pinBig" hidden><span>รหัสเข้าห้อง</span> <strong></strong></div></div><div id="banner" class="hidden"><div class="t" id="bT"></div><div class="b" id="bB"></div></div></div></div>
+<div class="player-info"><div class="eyebrow"><span class="playing-pulse"></span> กำลังเล่นตอนนี้</div><h1 id="nowTitle">ยังไม่มีเพลง</h1><div class="artist-line">WaterMusic · Party Mix</div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress-wrap"><div class="bar"><i id="prog"></i></div><div class="times"><span id="pos">0:00</span><span id="dur">0:00</span></div></div>
+<div class="playback-controls"><button class="round-control" id="cRestart" type="button" aria-label="เริ่มเพลงใหม่"><svg class="ic"><use href="#i-restart"/></svg></button><button class="round-control" id="cVolDown" type="button" aria-label="ลดเสียง"><svg class="ic"><use href="#i-vol-down"/></svg></button><button class="play-main" id="cPlay" type="button" aria-label="เล่นหรือหยุด"><svg class="ic solid"><use href="#i-pause"/></svg><span id="cPlayLabel" class="sr-only">หยุด</span></button><button class="round-control" id="cSkip" type="button" aria-label="ข้ามเพลง"><svg class="ic"><use href="#i-skip"/></svg></button><button class="round-control" id="cVolUp" type="button" aria-label="เพิ่มเสียง"><svg class="ic"><use href="#i-vol"/></svg></button><button class="round-control fullscreen-control" id="cFull" type="button" aria-label="เต็มจอ"><svg class="ic"><use href="#i-expand"/></svg><span id="cFullLabel" class="sr-only">เต็มจอ</span></button></div>
+</div></section>
+<section class="panel search-panel"><div class="search-tabs"><div class="tab active"><svg class="ic"><use href="#i-search"/></svg> ค้นหาเพลง</div><div class="tab"><span>▶</span> ลิงก์ YouTube</div><div class="tab"><svg class="ic"><use href="#i-music"/></svg> เพิ่มเพลง</div></div>
+<form id="hostAddForm" class="search-form" autocomplete="off"><label class="sr-only" for="hostQ">ค้นหาเพลงหรือวางลิงก์ YouTube</label><svg class="ic search-icon"><use href="#i-search"/></svg><input id="hostQ" maxlength="500" placeholder="ค้นหาเพลง, ศิลปิน หรือวางลิงก์ YouTube..." aria-label="ลิงก์หรือชื่อเพลง"><button class="search-submit" id="hostShootBtn" type="submit" aria-label="ค้นหา"><svg class="ic"><use href="#i-search"/></svg></button></form>
+<div class="results-head"><strong>ผลการค้นหา</strong><span id="hostAddHint">ค้นหาเพลงแล้วเพิ่มเข้าคิวได้ทันที</span></div><div id="hostResults" aria-live="polite"></div></section>
+</section>
+<aside class="right-rail"><section class="panel queue-panel"><div class="queue-head"><div class="section-title"><svg class="ic"><use href="#i-list"/></svg><h2>คิวเพลง</h2><span id="qcount" class="count-pill">0</span></div><div class="auto-label"><span class="live-dot"></span> เล่นอัตโนมัติ</div></div><div id="queue" role="region" aria-label="รายการเพลงในคิว" tabindex="0"><div class="empty muted">ยังไม่มีเพลงในคิว</div></div><div class="queue-foot"><span>ลากหรือใช้ปุ่มเพื่อจัดลำดับเพลง</span><button type="button" id="cQueueClear" class="text-action">ล้างคิว</button></div></section><section class="panel mini-now"><div class="mini-disc">♫</div><div><strong>WaterMusic Party</strong><span>เสียงเพลงเชื่อมทุกคนเข้าด้วยกัน</span></div></section></aside>
 </main>
-<div id="takeoverOv" class="takeover menu-motion" role="alertdialog" aria-modal="true" aria-labelledby="takeoverMsg" inert>
-  <div class="takeover-card">
-    <div class="takeover-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-monitor"></use></svg></div>
-    <div class="takeover-msg" id="takeoverMsg">มีคนแย่งจอไป</div>
-    <button class="btn" id="takeoverOk" type="button">ตกลง</button>
-  </div>
-</div>
-<script src="/i18n.js"></script><script src="/song-limit.js"></script><script src="/host.js"></script>
+<div id="startOv" class="overlay"><form class="gate" id="gateForm" autocomplete="off"><div class="gate-logo">Water<span>Music</span></div><div class="gate-kicker">ONE PAGE · ONE PARTY</div><h1>เริ่มปาร์ตี้ของคุณ</h1><p>สร้างห้องใหม่หรือกลับเข้าสู่ห้องเดิม แล้วชวนทุกคนมาเพิ่มเพลงด้วยกัน</p><input id="pwKey" placeholder="ชื่อห้อง เช่น MY PARTY" autocapitalize="off" autocorrect="off"><input id="pw" type="password" placeholder="รหัสห้อง (ห้องใหม่ตั้งรหัสได้เลย)"><button class="btn primary gate-submit" id="startBtn" type="submit"><svg class="ic"><use href="#i-door"/></svg><span id="startLabel">เปิดห้องปาร์ตี้</span></button><button class="btn danger hidden" id="takeBtn" type="button">ยึดจอใหญ่ของห้องนี้แทน</button><div class="err" id="gateErr"></div><div class="muted gate-link">ลิงก์สำหรับผู้ฟัง: <span id="gateUrl">หลังเปิดห้องจะแสดงที่นี่</span></div></form></div>
+<div id="takeoverOv" class="takeover overlay" role="alertdialog" aria-modal="true" aria-labelledby="takeoverMsg" inert><div class="takeover-card"><div class="takeover-icon"><svg class="ic"><use href="#i-monitor"/></svg></div><div class="takeover-msg" id="takeoverMsg">มีคนแย่งจอไป</div><button class="btn primary" id="takeoverOk" type="button">ตกลง</button></div></div>
+<script src="/i18n.js"></script><script src="/song-limit.js"></script><script src="/host.js"></script><script src="/app-ui.js"></script>
 </body></html>

@@ -941,6 +941,8 @@ def cleanup_worker():
 STATIC = {
     "/": "index.html",
     "/index.html": "index.html",
+    "/index.css": "index.css",
+    "/index.js": "index.js",
     "/style.css": "style.css",
     "/landing.js": "landing.js",
     "/i18n.js": "i18n.js",

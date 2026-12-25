@@ -18,6 +18,7 @@
   }
   $("copyInvite")?.addEventListener("click", copyInvite);
   $("copyInviteBtn")?.addEventListener("click", copyInvite);
+  $("topCopy")?.addEventListener("click", copyInvite);
   $("shareInvite")?.addEventListener("click", async () => {
     const url = value();
     if (!url || !navigator.share) { await copyInvite(); return; }

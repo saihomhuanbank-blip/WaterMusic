@@ -1091,7 +1091,7 @@
   // ให้กล่องวิดีโอสูงเท่ากับแผง QR (กรอบสีน้ำเงินทั้งใบ) เป๊ะ ๆ (เฉพาะตอนสองคอลัมน์ข้างกัน)
   function syncStageToQrFrame() {
     const stage = $("#stage");
-    const card = $(".join-card");
+    const card = $(".invite-panel");
     if (!stage || !card) return;
     const sideBySide =
       window.matchMedia("(orientation: landscape)").matches &&
@@ -1105,11 +1105,11 @@
   }
   if (window.ResizeObserver) {
     const cardObserver = new ResizeObserver(() => syncStageToQrFrame());
-    cardObserver.observe($(".join-card"));
+    cardObserver.observe($(".invite-panel"));
   }
   // self-heal: ผัง/ตัวหนังสือ/ฟอนต์อาจ settle ภายหลัง → ค่อย ๆ ตรวจซ้ำ แล้ววัดใหม่ถ้าไม่ตรง
   setInterval(() => {
-    const stage = $("#stage"), card = $(".join-card");
+    const stage = $("#stage"), card = $(".invite-panel");
     if (!stage || !card || !document.body.contains(stage) || !document.body.contains(card)) return;
     const expected = Math.round(card.getBoundingClientRect().height);
     if (expected > 0 && Math.abs(parseFloat(stage.style.height) - expected) > 1) {

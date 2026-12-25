@@ -346,6 +346,71 @@
       ${extra || ""}</div>`;
   }
 
+  // ---------------------------------------------------------------- //
+  // เพิ่มเพลงจากจอหลัก — ใช้ session ผู้ดูแลเดิม ไม่ต้องเปิดหน้าแยก
+  // ---------------------------------------------------------------- //
+  const hostLooksLikeLink = (value) => /youtu\.?be|youtube\.com|^[\w-]{11}$/i.test(value);
+
+  function renderHostSearchResults(results) {
+    const target = $("#hostResults");
+    if (!target) return;
+    target.innerHTML = results.length ? results.map((item) => `
+      <button class="song host-result" type="button" data-host-add="${esc(item.videoId)}">
+        <img class="${item.art ? "art" : ""}" src="${esc(item.art || item.thumb)}" alt="" loading="lazy">
+        <span class="meta"><span class="title">${esc(item.title)}</span>
+          <span class="sub">${[item.author, item.duration ? fmt(item.duration) : ""].filter(Boolean).map(esc).join('<span class="sep"></span>')}</span>
+        </span>
+        <span class="add">＋ เพิ่ม</span>
+      </button>`).join("") : '<div class="empty muted">ไม่พบเพลง ลองค้นหาด้วยชื่ออื่น</div>';
+  }
+
+  $("#hostAddForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = $("#hostQ");
+    const button = $("#hostShootBtn");
+    const query = input.value.trim();
+    if (!query || !started || !hostSession) return;
+    if (S && S.accepting === false) {
+      toast("ห้องปิดรับเพลงชั่วคราว", "err");
+      return;
+    }
+    button.disabled = true;
+    try {
+      if (hostLooksLikeLink(query)) {
+        await post("/wm/add", { url: query });
+        input.value = "";
+        $("#hostResults").innerHTML = "";
+        toast("เพิ่มเพลงแล้ว", "ok");
+      } else {
+        $("#hostResults").innerHTML = '<div class="muted search-note">กำลังค้นหาเพลง…</div>';
+        const response = await fetch("/wm/search?" + new URLSearchParams({ q: query, room: ROOM }));
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "ค้นหาเพลงไม่สำเร็จ");
+        renderHostSearchResults(data.results || []);
+      }
+    } catch (error) {
+      $("#hostResults").innerHTML = "";
+      toast(error.message || "เกิดข้อผิดพลาด", "err");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("#hostResults").addEventListener("click", async (event) => {
+    const choice = event.target.closest("[data-host-add]");
+    if (!choice || !started || !hostSession) return;
+    choice.disabled = true;
+    try {
+      await post("/wm/add", { videoId: choice.dataset.hostAdd });
+      $("#hostQ").value = "";
+      $("#hostResults").innerHTML = "";
+      toast("เพิ่มเพลงแล้ว", "ok");
+    } catch (error) {
+      choice.disabled = false;
+      toast(error.message || "เพิ่มเพลงไม่สำเร็จ", "err");
+    }
+  });
+
   function render() {
     if (!S) return;
 
@@ -363,6 +428,14 @@
     renderPlayButton();
     $("#cPlay").disabled = !now;
     $("#cSkip").disabled = !now;
+    const hostInput = $("#hostQ");
+    const hostButton = $("#hostShootBtn");
+    const hostLocked = S.accepting === false;
+    if (hostInput) hostInput.disabled = hostLocked;
+    if (hostButton) hostButton.disabled = hostLocked;
+    const hostHint = $("#hostAddHint");
+    if (hostHint) hostHint.textContent = window.t(hostLocked ? "ห้องปิดรับเพลงชั่วคราว" : "เพิ่มเพลงได้จากจอหลัก หรือให้ทุกคนสแกน QR เพื่อเพิ่มจากมือถือ");
+
     const accL = $("#cAcceptLabel");
     if (accL) accL.textContent = window.t(S.accepting === false ? "เปิดรับเพลง" : "หยุดรับเพลง");
 

@@ -780,3 +780,27 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .brand b { text-shadow: 0 0 22px rgba(103, 232, 249, .16); }
 }
+
+
+/* Unified Party V2 — QR, add-song and queue in one host dashboard */
+.host-add { flex: 0 0 auto; min-width: 0; }
+.host-add h2.sec { margin: 0 0 10px; }
+#hostAddForm { display: flex; gap: 8px; align-items: stretch; }
+#hostAddForm input {
+  flex: 1 1 auto; min-width: 0; width: 100%;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 14px;
+}
+#hostAddForm input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.host-add-hint { margin: 8px 2px 0; font-size: 12px; }
+#hostResults { display: grid; gap: 6px; margin-top: 8px; max-height: 26vh; overflow-y: auto; }
+.host-result { width: 100%; color: var(--text); text-align: left; cursor: pointer; }
+.host-result .meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.host-result .title, .host-result .sub { display: block; }
+.host-result .add { white-space: nowrap; color: var(--accent-2); font-weight: 700; }
+@media (max-width: 640px) {
+  #hostAddForm { flex-wrap: wrap; }
+  #hostAddForm input { flex-basis: 100%; min-height: 44px; }
+  #hostAddForm .btn { flex: 1; min-height: 42px; }
+  #hostResults { max-height: 34vh; }
+}

@@ -1173,8 +1173,7 @@
     if (e.key === "F11") {
       e.preventDefault();
       toggleFullscreen();
-    } else if (e.key === "Escape" && !$("#takeoverOv").hasAttribute("inert")) {
-      dismissTakeover();
+    }
     }
   });
   $("#cFull").onclick = () => toggleFullscreen();

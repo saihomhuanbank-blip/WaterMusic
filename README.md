@@ -329,3 +329,19 @@ WaterMusic/
 ### สัญญาอนุญาต
 เผยแพร่ภายใต้ [GNU General Public License v3.0](./LICENSE) (SPDX: `GPL-3.0-or-later`)
 — อ่านฉบับเต็มได้จากไฟล์ [`LICENSE`](./LICENSE) ใน repository นี้
+
+
+## Party Edition deployment (Render)
+
+This fork includes a Render Blueprint at `render.yaml` and environment-aware startup settings.
+
+1. In Render, choose **New → Blueprint** and connect this fork: `saihomhuanbank-blip/WaterMusic`.
+2. Select branch `feat/party-edition-deploy` (or merge this branch into `main` first).
+3. Review the service before creating it. The Blueprint uses the Singapore region, a Starter web service, and a 1 GB persistent disk mounted at `/var/data`.
+4. After deployment, open the generated `onrender.com` URL and create the host room on the TV/PC.
+
+**Important hosting note:** Render Free web services cannot attach persistent disks and spin down after 15 minutes without inbound traffic. This app stores encrypted room state and encryption keys on disk, so the supplied production Blueprint intentionally uses paid Starter compute plus a persistent disk. The service and disk are billed separately; confirm the current total in Render before creating it. The service is not deployed merely by adding this file.
+
+The app does not require a YouTube Data API key for link-based song queueing. Text search uses the existing public YouTube search implementation and may change if YouTube changes its page markup. Embedded playback remains subject to YouTube's availability, embed permissions, and browser autoplay rules.
+
+This project is based on the upstream WaterMusic project. The upstream GPL-3.0 license is retained in `LICENSE`; preserve the license and attribution when redistributing modified versions.

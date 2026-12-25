@@ -11,3 +11,18 @@ body:after{content:"";position:fixed;z-index:0;left:-5%;right:-5%;bottom:-15px;h
 @media(max-width:900px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 14px;gap:10px}.brandmark{min-width:0;flex:1}.brand-icon{width:45px;height:45px;font-size:31px}.brand-name{font-size:26px}.room-chip{order:3;flex:1;min-width:0;height:44px}.people-chip{height:44px;padding:0 12px}.top-actions{margin-left:0}.dashboard{grid-template-columns:1fr;padding:13px;gap:13px}.left-rail{display:grid;grid-template-columns:1fr 1fr;align-items:start}.main-column{order:-1}.right-rail{grid-column:1}.queue-panel{min-height:300px}.player-panel{grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr)}.right-rail #queue{display:flex;max-height:420px}}
 @media(max-width:640px){body{padding-bottom:75px}.topbar{gap:8px}.brandmark{flex:1 1 58%}.brand-name{font-size:23px}.brand-name small{font-size:8px;letter-spacing:2px}.brand-icon{width:39px;height:39px}.people-chip{font-size:11px;padding:0 9px;height:38px}.people-chip .ic{width:15px}.top-actions{gap:6px}.icon-btn{width:39px;height:39px;border-radius:13px}.room-chip{flex-basis:100%;order:5}.dashboard{padding:10px;gap:11px}.main-column{order:0}.left-rail{display:flex;order:1}.right-rail{order:2;grid-column:1}.player-panel{grid-template-columns:1fr;gap:14px;padding:12px}.player-art{max-width:100%}.stage{aspect-ratio:16/8;min-height:180px}.stage #idle{gap:6px}.stage .qr{width:50px;height:50px}.idle-brand{font-size:28px}.player-info{padding:2px 4px}.equalizer{height:25px;margin:3px 0}.playback-controls{justify-content:center;gap:12px}.round-control{width:36px;height:36px}.play-main{width:54px;height:54px}.search-panel{padding:12px}.search-tabs{gap:3px}.tab{font-size:10px;padding:9px 2px}.tab .ic{width:14px}.search-form{height:46px}.search-form input{font-size:11px}.results-head{align-items:flex-start}.results-head span{max-width:55%}#hostResults{max-height:240px}.left-rail{gap:11px}.invite-panel,.room-panel{padding:15px}.qr-frame{width:min(210px,80%)}.queue-panel{min-height:250px;padding:14px}#queue{max-height:400px}.right-rail #queue{display:flex}.song .tools button{padding:6px 5px;font-size:9px}.mini-now{display:none}.gate{padding:23px}.gate-logo{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* First-screen correction: keep the complete party dashboard visible.
+   Host room creation is an inline setup panel, not a separate landing page. */
+.setup-gate{position:static;display:block!important;inset:auto;background:none;backdrop-filter:none;padding:0;margin:15px 0 17px;z-index:auto}
+.setup-gate[inert]{display:none!important}
+.setup-gate .gate{width:100%;max-width:none;padding:15px;border:1px solid #2d75b6;border-radius:16px;background:linear-gradient(145deg,#0d2850,#08152f);box-shadow:0 10px 28px #0005;gap:9px}
+.setup-gate .gate-logo{font-size:25px;letter-spacing:-1px}
+.setup-gate .gate-kicker{font-size:8px;letter-spacing:2px}
+.setup-gate .gate h1{font-size:17px;margin:3px 0 0}
+.setup-gate .gate p{font-size:11px;line-height:1.55;margin:0}
+.setup-gate .gate input{height:42px;font-size:12px}
+.setup-gate .gate-submit{min-height:42px}
+.setup-gate .gate-link{display:none}
+.setup-gate .err{font-size:11px}
+@media(max-width:640px){.setup-gate .gate{padding:13px}.setup-gate .gate-logo{font-size:23px}}

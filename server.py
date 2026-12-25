@@ -1195,6 +1195,10 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(400, {"error": "ไม่รู้จักคำสั่งนี้"})
                 return self._sse(room, role, session_key)
 
+            # Main entry opens the current single-page party host experience.
+            # Guest devices still join through the room QR/link at /r/<room>.
+            if path == "/":
+                return self._static("host.html")
             if path.startswith("/r/"):
                 return self._static("guest.html")
             if path.startswith("/host/"):

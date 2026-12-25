@@ -1198,7 +1198,7 @@ class Handler(BaseHTTPRequestHandler):
             # Main entry opens the current single-page party host experience.
             # Guest devices still join through the room QR/link at /r/<room>.
             if path == "/":
-                return self._static("host.html")
+                return self._static("index.html")
             if path.startswith("/r/"):
                 return self._static("guest.html")
             if path.startswith("/host/"):

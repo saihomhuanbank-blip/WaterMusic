@@ -1126,7 +1126,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/wm/search":
                 room = get_or_die(query.get("room", ""))
                 with room["cond"]:
-                    self._room_participant(room, {})
+                    # A valid host session may search from the main screen; guests
+                    # still need their normal joined session cookie.
+                    if not self._is_host(room):
+                        self._room_participant(room, {})
                 if not SEARCH_WORK.acquire(blocking=False):
                     return self._json(503, {"error": "ลองอีกครั้งในอีกสักครู่"})
                 try:

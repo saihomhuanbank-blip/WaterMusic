@@ -348,16 +348,11 @@
     returnToGate("เซสชันหมดอายุ  ใส่รหัสห้องอีกครั้ง", false);
   }
   function showTakeover() {
-    returnToGate("", false);
-    $("#takeoverOv").removeAttribute("inert");
-    const ok = $("#takeoverOk");
-    if (ok) ok.focus();
+    // Never leave a blocking modal over the app. Return to the normal room gate
+    // and let the host explicitly re-authenticate or claim the screen.
+    $("#takeoverOv")?.setAttribute("inert", "");
+    returnToGate("เซสชันจอหลักหมดอายุ กรุณาใส่รหัสห้องเพื่อเชื่อมต่อใหม่", false);
   }
-  function dismissTakeover() {
-    $("#takeoverOv").setAttribute("inert", "");
-    $("#pw").focus();
-  }
-  $("#takeoverOk").addEventListener("click", dismissTakeover);
 
   // ---------------------------------------------------------------- //
   // แสดงผล
@@ -1178,8 +1173,7 @@
     if (e.key === "F11") {
       e.preventDefault();
       toggleFullscreen();
-    } else if (e.key === "Escape" && !$("#takeoverOv").hasAttribute("inert")) {
-      dismissTakeover();
+    }
     }
   });
   $("#cFull").onclick = () => toggleFullscreen();

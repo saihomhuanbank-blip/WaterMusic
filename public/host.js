@@ -188,20 +188,47 @@
 
   async function handleHostSessionStatus(status, reason, session) {
     if (closed || hostSession !== session) return;
-    if (status === 401 && hostSessionEstablished) {
+
+    // A tab may retain an old generation ID while its room cookie is still
+    // valid (for example after a same-device refresh/claim). Re-check using
+    // the cookie alone before declaring that another device took the screen.
+    if (status === 401) {
       try {
-        const r = await fetch("/wm/room?room=" + encodeURIComponent(ROOM));
-        if (r.status === 404 || r.status === 410) {
-          const j = await r.json().catch(() => ({}));
-          status = r.status;
-          reason = j.reason;
+        const check = await fetch("/wm/host/check?room=" + encodeURIComponent(ROOM), {
+          cache: "no-store", credentials: "same-origin"
+        });
+        const current = await check.json().catch(() => ({}));
+        if (closed || hostSession !== session) return;
+        if (check.ok && current.hostSession) {
+          hostSession = current.hostSession;
+          lastCmdSeq = current.cmdSeq ?? lastCmdSeq;
+          hostSessionEstablished = true;
+          if (es) { try { es.close(); } catch (_) {} }
+          es = null;
+          clearTimeout(reconnectTimer);
+          if (started) {
+            connect();
+            loadGuestInvite(hostSession);
+          }
+          return;
         }
-      } catch (_) {}
+        if (check.status === 404 || check.status === 410) {
+          status = check.status;
+          reason = current.reason;
+        }
+      } catch (_) {
+        // Do not convert a transient network failure into a takeover warning.
+        scheduleReconnect(2500);
+        return;
+      }
     }
+
     if (closed || hostSession !== session) return;
     if (status === 404 || status === 410) {
       showClosed(status === 404 ? "missing" : reason);
     } else if (status === 401) {
+      // Cookie-only verification failed: the host credential is no longer
+      // valid on this device. Only now show the takeover/re-authentication UI.
       if (hostSessionEstablished) showTakeover();
       else showSessionExpired();
     }

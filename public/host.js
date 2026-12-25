@@ -349,7 +349,7 @@
   // ---------------------------------------------------------------- //
   // เพิ่มเพลงจากจอหลัก — ใช้ session ผู้ดูแลเดิม ไม่ต้องเปิดหน้าแยก
   // ---------------------------------------------------------------- //
-  const hostLooksLikeLink = (value) => /youtu\\.?be|youtube\\.com|^[\\w-]{11}$/.test(value);
+  const hostLooksLikeLink = (value) => /youtu\.?be|youtube\.com|^[\w-]{11}$/i.test(value);
 
   function renderHostSearchResults(results) {
     const target = $("#hostResults");

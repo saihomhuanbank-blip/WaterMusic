@@ -90,6 +90,16 @@
       </div>
     </div>
 
+    <section class="panel host-add" aria-labelledby="hostAddTitle">
+      <h2 class="sec" id="hostAddTitle">เพิ่มเพลงจากจอหลัก</h2>
+      <form id="hostAddForm" autocomplete="off">
+        <input id="hostQ" maxlength="500" placeholder="วางลิงก์ YouTube หรือพิมพ์ชื่อเพลง" aria-label="ลิงก์หรือชื่อเพลง">
+        <button class="btn small" id="hostShootBtn" type="submit">เพิ่มเพลง</button>
+      </form>
+      <p class="muted host-add-hint" id="hostAddHint">ทุกคนสามารถสแกน QR เพื่อเพิ่มเพลงจากมือถือได้เช่นกัน</p>
+      <div id="hostResults" aria-live="polite"></div>
+    </section>
+
     <div class="panel queue-panel">
       <h2 class="sec"><span id="queueTitle">คิวถัดไป</span><span id="qcount"></span></h2>
       <div id="queue" role="region" aria-labelledby="queueTitle" tabindex="0"></div>

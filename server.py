@@ -942,6 +942,7 @@ STATIC = {
     "/": "index.html",
     "/index.html": "index.html",
     "/app.css": "app.css",
+    "/app-ui.js": "app-ui.js",
     "/app.css": "app.css",
     "/index.css": "index.css",
     "/index.js": "index.js",

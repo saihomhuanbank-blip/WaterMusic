@@ -1,15 +1,5 @@
 <!doctype html>
-<html lang="th">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#04122f">
-  <title>WaterMusic — Party Jukebox</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/app.css">
-</head>
-<body>
-
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d19"><title>WaterMusic — Party Control</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/app.css"></head><body>
 <svg class="icon-definitions" width="0" height="0" aria-hidden="true"><defs>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
@@ -30,7 +20,7 @@
   <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v8"/><path d="M7 6.5a7 7 0 1 0 10 0"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 21h6"/><path d="M12 17v4"/></symbol>
 </defs></svg>
-
+<header class="appbar"><a class="wordmark" href="/" aria-label="WaterMusic">Water<span>Music</span></a><div class="appbar-center"><span class="live-dot"></span><span>PARTY CONTROL</span></div><div class="appbar-right"><span class="status-pill">LIVE ROOM</span></div></header>
 <div id="startOv" class="menu-motion">
   <form class="gate" id="gateForm" autocomplete="off">
     <h1 class="brand">Water<b>Music</b></h1>
@@ -44,6 +34,7 @@
     <div class="muted gate-link"><span>ลิงก์สำหรับผู้ฟัง:</span> <span id="gateUrl">…</span></div>
   </form>
 </div>
+
 
 <main class="stage-wrap" id="stageWrap">
   <div class="stage-col">
@@ -106,7 +97,6 @@
     </div>
   </aside>
 </main>
-
 <div id="takeoverOv" class="takeover menu-motion" role="alertdialog" aria-modal="true" aria-labelledby="takeoverMsg" inert>
   <div class="takeover-card">
     <div class="takeover-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-monitor"></use></svg></div>
@@ -114,8 +104,5 @@
     <button class="btn" id="takeoverOk" type="button">ตกลง</button>
   </div>
 </div>
-<script src="/i18n.js"></script>
-<script src="/song-limit.js"></script>
-  <script src="/host.js"></script>
-</body>
-</html>
+<script src="/i18n.js"></script><script src="/song-limit.js"></script><script src="/host.js"></script>
+</body></html>

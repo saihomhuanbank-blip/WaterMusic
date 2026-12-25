@@ -32,5 +32,11 @@
   };
   new MutationObserver(syncRoom).observe($("keySmall") || document.body, { childList: true, subtree: true, characterData: true });
   $("gateForm")?.addEventListener("submit", () => setTimeout(syncRoom, 500));
+  $("guestGateForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const room = ($("guestRoomKey")?.value || "").trim();
+    if (!room) { $("guestRoomKey")?.focus(); return; }
+    location.href = "/r/" + encodeURIComponent(room);
+  });
   syncRoom();
 })();

@@ -2,6 +2,26 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const value = () => (($("urlSmall")?.textContent || "").trim());
+  // A permanent QR is available even before a room exists. It opens the
+  // WaterMusic home page; after Host opens a room, host.js replaces it with
+  // the room-specific invite QR.
+  const homeQrUrl = location.origin + "/";
+  const homeQr = "/wm/qr.svg?data=" + encodeURIComponent(homeQrUrl);
+  for (const id of ["qrSmall", "qrBig"]) {
+    const img = $(id);
+    if (!img) continue;
+    img.src = homeQr;
+    img.hidden = false;
+  }
+  const qrPlaceholder = $("qrPlaceholder");
+  if (qrPlaceholder) qrPlaceholder.hidden = true;
+  if ($("urlSmall") && $("urlSmall").textContent.includes("แสดงที่นี่")) {
+    $("urlSmall").textContent = homeQrUrl;
+  }
+  if ($("urlBig") && !$("urlBig").textContent.trim()) {
+    $("urlBig").textContent = "สแกนเพื่อเปิด WaterMusic";
+  }
+
   async function copyInvite() {
     const text = value();
     if (!text || text.includes("แสดงที่นี่")) return;

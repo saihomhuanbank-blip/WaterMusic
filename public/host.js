@@ -1255,23 +1255,33 @@
   // ---------------------------------------------------------------- //
   // เริ่มทำงาน
   // ---------------------------------------------------------------- //
-  async function loadGuestInvite(session, retry = true) {
-    if (closed || hostSession !== session) return;
+  async function loadGuestInvite(session) {
+    if (closed || !session || hostSession !== session) return;
+    const placeholder = $("#qrPlaceholder");
+    if (placeholder && $("#qrSmall").hidden) placeholder.textContent = "กำลังสร้าง QR CODE...";
     try {
       const { pin, qr } = await post("/wm/host/invite", {}, true);
       if (closed || hostSession !== session) return;
-      if (!pin || !qr) throw new Error();
+      if (!pin || !qr) throw new Error("QR response incomplete");
       for (const size of ["Big", "Small"]) {
         const image = $("#qr" + size);
+        image.onload = () => { image.hidden = false; };
+        image.onerror = () => { image.hidden = true; };
         image.src = "data:image/svg+xml;base64," + qr;
         image.hidden = false;
         $("#pin" + size + " strong").textContent = pin;
         $("#pin" + size).hidden = false;
       }
+      if (placeholder) placeholder.hidden = true;
     } catch (_) {
       if (closed || hostSession !== session) return;
-      if (retry) setTimeout(() => loadGuestInvite(session, false), 1500);
-      else toast("โหลดรหัสเข้าห้องไม่สำเร็จ", "err");
+      if (placeholder && $("#qrSmall").hidden) {
+        placeholder.hidden = false;
+        placeholder.textContent = "กำลังเชื่อมต่อ QR ใหม่...";
+      }
+      // Keep retrying while this Host session is alive; transient API/network
+      // failures must not leave the invite panel permanently without a QR.
+      setTimeout(() => loadGuestInvite(session), 2500);
     }
   }
 

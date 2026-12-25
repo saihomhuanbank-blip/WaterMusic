@@ -1174,7 +1174,6 @@
       e.preventDefault();
       toggleFullscreen();
     }
-    }
   });
   $("#cFull").onclick = () => toggleFullscreen();
   $("#cAccept").onclick = async () => {
